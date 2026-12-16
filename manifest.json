@@ -1,7 +1,7 @@
 {
-  "name": "Ferramenta de Apoio – Questionário AEE Censo Escolar",
+  "name": "Questionário de Aluno(a) AEE – Censo Escolar",
   "short_name": "Questionário AEE",
-  "description": "Ferramenta de Apoio ao Questionário de Aluno(a) AEE – Atendimento Educacional Especializado (Censo Escolar)",
+  "description": "Questionário de Aluno(a) AEE – Atendimento Educacional Especializado (Censo Escolar)",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#071D41",
