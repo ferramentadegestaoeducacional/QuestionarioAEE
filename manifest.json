@@ -1,0 +1,23 @@
+{
+  "name": "Ferramenta de Apoio – Questionário AEE Censo Escolar",
+  "short_name": "Questionário AEE",
+  "description": "Ferramenta de Apoio ao Questionário de Aluno(a) AEE – Atendimento Educacional Especializado (Censo Escolar)",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#071D41",
+  "theme_color": "#071D41",
+  "icons": [
+    {
+      "src": "icone-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icone-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
