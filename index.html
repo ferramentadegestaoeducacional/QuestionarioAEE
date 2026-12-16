@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Ferramenta de Apoio – Questionário AEE Censo Escolar</title>
 
+  <!-- Ícones para computador e celular -->
   <link rel="icon" type="image/png" sizes="192x192" href="icone-192x192.png">
   <link rel="shortcut icon" type="image/png" href="icone-192x192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
+  <!-- Configuração de aplicativo (PWA) -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#071D41">
   <meta name="mobile-web-app-capable" content="yes">
@@ -18,227 +20,21 @@
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background-color: #071D41;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    /* Tela Inicial (Splash Screen Responsiva - PC e Celular) */
-    #splash-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background:
-        radial-gradient(ellipse 65% 55% at 50% 48%, rgba(29, 78, 216, 0.42) 0%, rgba(13, 148, 136, 0.18) 42%, rgba(7, 29, 65, 0.98) 80%),
-        #071D41;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
-      overflow: hidden;
-      transition: opacity 0.6s ease, visibility 0.6s ease;
-    }
-
-    #splash-screen.oculto {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    /* Curvas fluidas de ponta a ponta */
-    .bg-pattern {
-      position: absolute;
-      left: 0;
-      width: 100vw;
-      height: clamp(160px, 26vh, 280px);
-      pointer-events: none;
-      opacity: 0.34;
-    }
-
-    .bg-pattern.top {
-      top: 0;
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
-    }
-
-    .bg-pattern.bottom {
-      bottom: 0;
-      mask-image: linear-gradient(to top, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
-      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
-    }
-
-    .splash-conteudo {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .splash-icone-box {
-      width: clamp(104px, 14vw, 124px);
-      height: clamp(104px, 14vw, 124px);
-      padding: 10px;
-      margin-bottom: 20px;
-      border-radius: 28px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(147, 197, 253, 0.24);
-      box-shadow:
-        0 14px 34px rgba(2, 12, 32, 0.55),
-        0 0 40px rgba(20, 184, 166, 0.24);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      animation: pulsar 2.4s infinite ease-in-out;
-    }
-
-    .splash-icone {
-      width: 100%;
-      height: 100%;
-      border-radius: 20px;
-      display: block;
-      object-fit: cover;
-    }
-
-    .splash-badge {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: #FCD34D;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(251, 191, 36, 0.28);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    .splash-titulo {
-      color: #FFFFFF;
-      font-size: clamp(1.12rem, 2.2vw, 1.35rem);
-      font-weight: 600;
-      line-height: 1.3;
-      letter-spacing: 0.2px;
-      margin-bottom: 6px;
-    }
-
-    .splash-subtitulo {
-      color: #7DD3FC;
-      font-size: clamp(0.82rem, 1.5vw, 0.94rem);
-      font-weight: 500;
-      line-height: 1.4;
-      max-width: 340px;
-      margin-bottom: 18px;
-    }
-
-    .splash-status {
-      color: #93C5FD;
-      font-size: 0.85rem;
-      font-weight: 400;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .spinner {
-      width: 15px;
-      height: 15px;
-      border: 2px solid rgba(147, 197, 253, 0.28);
-      border-top-color: #2DD4BF;
-      border-radius: 50%;
-      animation: girar 0.8s linear infinite;
-    }
-
-    @keyframes girar {
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes pulsar {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.03); }
-    }
-
-    iframe {
+    html, body, iframe {
       width: 100%;
       height: 100%;
       border: none;
-      display: block;
+      overflow: hidden;
       background-color: #071D41;
+      display: block;
     }
   </style>
 </head>
 <body>
-
-  <!-- Tela de Carregamento -->
-  <div id="splash-screen">
-    <svg class="bg-pattern top" viewBox="0 0 1440 240" preserveAspectRatio="none" fill="none" aria-hidden="true">
-      <path d="M-40 50 C 320 175, 760 15, 1480 130" stroke="#38BDF8" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
-      <path d="M-40 115 C 380 215, 880 55, 1480 175" stroke="#2DD4BF" stroke-width="1.8" stroke-opacity="0.75" vector-effect="non-scaling-stroke"/>
-      <path d="M-40 20 C 420 125, 840 -15, 1480 85" stroke="#60A5FA" stroke-width="1.4" stroke-opacity="0.5" vector-effect="non-scaling-stroke"/>
-      <circle cx="260" cy="108" r="5" fill="#38BDF8"/>
-      <circle cx="720" cy="84" r="5.5" fill="#2DD4BF"/>
-      <circle cx="1160" cy="112" r="5" fill="#FBBF24"/>
-      <circle cx="490" cy="158" r="4" fill="#7DD3FC"/>
-      <circle cx="960" cy="144" r="4.5" fill="#38BDF8"/>
-    </svg>
-
-    <div class="splash-conteudo">
-      <div class="splash-icone-box">
-        <img src="icone-512x512.png" alt="Ícone Ferramenta de Apoio AEE" class="splash-icone">
-      </div>
-      <span class="splash-badge">Atendimento Educacional Especializado</span>
-      <h1 class="splash-titulo">Ferramenta de Apoio</h1>
-      <p class="splash-subtitulo">Questionário de Aluno(a) AEE • Censo Escolar</p>
-      <div class="splash-status">
-        <div class="spinner"></div>
-        <span>Carregando...</span>
-      </div>
-    </div>
-
-    <svg class="bg-pattern bottom" viewBox="0 0 1440 240" preserveAspectRatio="none" fill="none" aria-hidden="true">
-      <path d="M-40 190 C 320 65, 760 225, 1480 110" stroke="#38BDF8" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
-      <path d="M-40 125 C 380 25, 880 185, 1480 65" stroke="#2DD4BF" stroke-width="1.8" stroke-opacity="0.75" vector-effect="non-scaling-stroke"/>
-      <path d="M-40 220 C 420 115, 840 255, 1480 155" stroke="#60A5FA" stroke-width="1.4" stroke-opacity="0.5" vector-effect="non-scaling-stroke"/>
-      <circle cx="310" cy="132" r="5" fill="#2DD4BF"/>
-      <circle cx="760" cy="156" r="5.5" fill="#38BDF8"/>
-      <circle cx="1190" cy="128" r="5" fill="#FBBF24"/>
-      <circle cx="530" cy="82" r="4" fill="#7DD3FC"/>
-      <circle cx="1010" cy="96" r="4.5" fill="#2DD4BF"/>
-    </svg>
-  </div>
-
-  <!-- Sistema (Google Apps Script) -->
   <iframe
-    id="app-frame"
-    src="https://google.com"
+    src="https://script.google.com/macros/s/AKfycbyq_uNoXgtbVGyIADW3r34gFYyrA_JGrz7aoaykIAwcX1fXt-jdTeZ-EdVA_dv1rrxckw/exec"
     allow="fullscreen; clipboard-read; clipboard-write"
     title="Ferramenta de Apoio – Questionário AEE Censo Escolar">
   </iframe>
-
-  <script>
-    const splash = document.getElementById('splash-screen');
-    const iframe = document.getElementById('app-frame');
-    let carregado = false;
-
-    function esconderSplash() {
-      if (carregado) return;
-      carregado = true;
-      splash.classList.add('oculto');
-    }
-
-    iframe.addEventListener('load', () => {
-      setTimeout(esconderSplash, 900);
-    });
-
-    setTimeout(esconderSplash, 8000);
-  </script>
 </body>
 </html>
