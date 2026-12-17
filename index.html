@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#1D4ED8">
+  <meta name="theme-color" content="#071D41">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,21 +18,127 @@
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body, iframe {
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #071D41;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Tela Inicial Azul Escura */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: #071D41;
+      background-image: radial-gradient(circle at 50% 45%, rgba(29, 78, 216, 0.32) 0%, rgba(7, 29, 65, 1) 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #splash-screen.oculto {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-icone {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      animation: pulsar 2.2s infinite ease-in-out;
+    }
+
+    .splash-titulo {
+      color: #FFFFFF;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: 0.2px;
+    }
+
+    .splash-status {
+      color: #93C5FD;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(147, 197, 253, 0.28);
+      border-top-color: #38BDF8;
+      border-radius: 50%;
+      animation: girar 0.8s linear infinite;
+    }
+
+    @keyframes girar {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulsar {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    iframe {
       width: 100%;
       height: 100%;
       border: none;
-      overflow: hidden;
-      background-color: #071D41;
       display: block;
+      background-color: #071D41;
     }
   </style>
 </head>
 <body>
+
+  <!-- Tela Azul Escura de Carregamento -->
+  <div id="splash-screen">
+    <img src="icone-512x512.png" alt="Ícone Questionário AEE" class="splash-icone">
+    <h1 class="splash-titulo">Questionário de Aluno(a) AEE</h1>
+    <div class="splash-status">
+      <div class="spinner"></div>
+      <span>Carregando o sistema...</span>
+    </div>
+  </div>
+
+  <!-- Sistema (Google Apps Script) -->
   <iframe
-    src="https://script.google.com/macros/s/AKfycbyq_uNoXgtbVGyIADW3r34gFYyrA_JGrz7aoaykIAwcX1fXt-jdTeZ-EdVA_dv1rrxckw/exec"
+    id="app-frame"
+    src="https://google.com"
     allow="fullscreen; clipboard-read; clipboard-write"
     title="Questionário de Aluno(a) AEE – Censo Escolar">
   </iframe>
+
+  <script>
+    const splash = document.getElementById('splash-screen');
+    const iframe = document.getElementById('app-frame');
+    let carregado = false;
+
+    function esconderSplash() {
+      if (carregado) return;
+      carregado = true;
+      splash.classList.add('oculto');
+    }
+
+    // Esconde a tela azul escura assim que o Apps Script terminar de carregar
+    iframe.addEventListener('load', () => {
+      setTimeout(esconderSplash, 800);
+    });
+
+    // Tempo limite de segurança (8 segundos)
+    setTimeout(esconderSplash, 8000);
+  </script>
+
 </body>
 </html>
