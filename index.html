@@ -25,14 +25,32 @@
       background-color: #071D41;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
     }
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 45%, rgba(29,78,216,0.28) 0%, rgba(7,29,65,0.96) 65%, #071D41 100%), #071D41;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #splash-screen.oculto {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
     iframe {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       border: none;
-      z-index: 2;
-      background: transparent;
+      z-index: 1;
+      background-color: #071D41;
       display: block;
     }
     @keyframes pulseBoot { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
@@ -41,8 +59,8 @@
 </head>
 <body>
 
-  <!-- Tela inicial imediata (aparece desde o 1º segundo enquanto o Apps Script carrega) -->
-  <div style="position:fixed;inset:0;z-index:1;background:radial-gradient(circle at 50% 45%, rgba(29,78,216,0.28) 0%, rgba(7,29,65,0.96) 65%, #071D41 100%),#071D41;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center">
+  <!-- Tela inicial única até o login estar pronto -->
+  <div id="splash-screen">
     <div style="width:104px;height:104px;padding:8px;margin-bottom:20px;border-radius:26px;background:rgba(255,255,255,0.07);border:1px solid rgba(147,197,253,0.25);box-shadow:0 14px 34px rgba(2,10,28,0.65);display:flex;align-items:center;justify-content:center;animation:pulseBoot 2.2s infinite ease-in-out">
       <img src="icone-512x512.png" alt="Ícone AEE" style="width:100%;height:100%;border-radius:19px;object-fit:cover;display:block">
     </div>
@@ -56,10 +74,31 @@
   </div>
 
   <iframe
+    id="app-frame"
     src="https://script.google.com/macros/s/AKfycbyq_uNoXgtbVGyIADW3r34gFYyrA_JGrz7aoaykIAwcX1fXt-jdTeZ-EdVA_dv1rrxckw/exec"
     allow="fullscreen; clipboard-read; clipboard-write"
     title="Questionário de Aluno(a) AEE – Censo Escolar">
   </iframe>
+
+  <script>
+    const splash = document.getElementById('splash-screen');
+    const iframe = document.getElementById('app-frame');
+    let ocultado = false;
+
+    function abrirLogin() {
+      if (ocultado) return;
+      ocultado = true;
+      splash.classList.add('oculto');
+    }
+
+    // Aguarda 1.8s após o carregamento do iframe para o login já estar montado
+    iframe.addEventListener('load', () => {
+      setTimeout(abrirLogin, 1800);
+    });
+
+    // Segurança: abre automaticamente em no máximo 7 segundos
+    setTimeout(abrirLogin, 7000);
+  </script>
 
 </body>
 </html>
