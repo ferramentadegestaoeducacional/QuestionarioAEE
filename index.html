@@ -18,21 +18,48 @@
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body, iframe {
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #071D41;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+    iframe {
+      position: fixed;
+      inset: 0;
       width: 100%;
       height: 100%;
       border: none;
-      overflow: hidden;
-      background-color: #071D41;
+      z-index: 2;
+      background: transparent;
       display: block;
     }
+    @keyframes pulseBoot { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+    @keyframes loadBarBoot { 0% { transform: translateX(-100%); } 100% { transform: translateX(240%); } }
   </style>
 </head>
 <body>
+
+  <!-- Tela inicial imediata (aparece desde o 1º segundo enquanto o Apps Script carrega) -->
+  <div style="position:fixed;inset:0;z-index:1;background:radial-gradient(circle at 50% 45%, rgba(29,78,216,0.28) 0%, rgba(7,29,65,0.96) 65%, #071D41 100%),#071D41;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center">
+    <div style="width:104px;height:104px;padding:8px;margin-bottom:20px;border-radius:26px;background:rgba(255,255,255,0.07);border:1px solid rgba(147,197,253,0.25);box-shadow:0 14px 34px rgba(2,10,28,0.65);display:flex;align-items:center;justify-content:center;animation:pulseBoot 2.2s infinite ease-in-out">
+      <img src="icone-512x512.png" alt="Ícone AEE" style="width:100%;height:100%;border-radius:19px;object-fit:cover;display:block">
+    </div>
+    <span style="font-size:10.5px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#FCD34D;background:rgba(245,158,11,0.16);border:1px solid rgba(251,191,36,0.32);padding:4px 12px;border-radius:999px;margin-bottom:14px">Atendimento Educacional Especializado</span>
+    <h1 style="color:#FFFFFF;font-size:21px;font-weight:600;margin:0 0 6px">Ferramenta de Apoio</h1>
+    <p style="color:#BAE6FD;font-size:13.5px;font-weight:500;margin:0 0 22px">Questionário de Aluno(a) AEE • Censo Escolar</p>
+    <div style="width:200px;height:4px;background:rgba(147,197,253,0.18);border-radius:999px;overflow:hidden;margin-bottom:10px">
+      <div style="width:45%;height:100%;background:linear-gradient(90deg,#38BDF8,#2DD4BF);border-radius:999px;animation:loadBarBoot 1.6s infinite ease-in-out"></div>
+    </div>
+    <span style="color:#93C5FD;font-size:12.5px">Carregando sistema...</span>
+  </div>
+
   <iframe
     src="https://script.google.com/macros/s/AKfycbyq_uNoXgtbVGyIADW3r34gFYyrA_JGrz7aoaykIAwcX1fXt-jdTeZ-EdVA_dv1rrxckw/exec"
     allow="fullscreen; clipboard-read; clipboard-write"
     title="Questionário de Aluno(a) AEE – Censo Escolar">
   </iframe>
+
 </body>
 </html>
